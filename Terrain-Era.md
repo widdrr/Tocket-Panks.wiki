@@ -1,7 +1,7 @@
 # Environment changes
 * To make the environment more interesting and more difficult for the agent to learn, we added variation in terrain height.
 * We used Perlin Noise to generate a "realistic looking" terrain. 
-* We also removed the upper bound of the map to allow the agents to shoot higher
+* We also removed the upper bound of the map to allow the agents to shoot higher.
 
 # Reward function
 * Since most of the times the agents can't shoot straight to the enemy anymore due to terrain peaks between them, shooting at a higher angle is a better strategy
