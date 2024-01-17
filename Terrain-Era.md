@@ -5,7 +5,7 @@
 
 # Reward function
 * Since most of the times the agents can't shoot straight to the enemy anymore due to terrain peaks between them, shooting at a higher angle is a better strategy
-* Having a wall right behind the enemy tank makes the agent prefer undershooting rather than overshooting.
+* Having the out of bounds area right behind the enemy tank makes the agent prefer undershooting rather than overshooting.
 * To avoid that, we simplified the reward function even more:
   * 1 if the tank hits the opponent
   * -1 if the tank hits itself
