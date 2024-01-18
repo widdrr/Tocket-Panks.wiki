@@ -13,7 +13,7 @@
 * This change encourages agents to shoot higher and more powerful shots, which are usually better when the terrain does not have a constant height.
 
 # Training
-* We decided to stick to duplicating arenas, but we adding a twist:
+* We decided to stick to duplicating arenas, but we added a twist:
   * after every 200 turns the map is reconstructed randomly and because of that the agent is able to train in a much higher variety of terrains and positions
   * this is particularly helpful so that the agent doesn't overlearn on one particular arena(and not be able to play on others)
 
