@@ -18,7 +18,7 @@ Initially, the two actions were continuous. The decision to switch to discrete v
 When using a continuous action space, the library provides values in a normal distribution, which meant that in most episodes the player were shooting within a range of wrong angles and with too much power, instead of experimenting different actions uniformly.
 
 ## Parameters
-With a high enough learning rate, the model learns quickly due to the very limited observation space. During inference, the players hit each other with 100% accuracy.
+At this stage, we only trained using PPO. With a high enough learning rate, the model learns quickly due to the very limited observation space. During inference, the players hit each other with 100% accuracy.
 
 ```yaml
 hyperparameters:
