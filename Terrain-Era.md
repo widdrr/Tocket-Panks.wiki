@@ -115,5 +115,61 @@ reward_signals:
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/8014adb6-564c-415d-9369-dd61af258efb)
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/08da7a2d-8085-49a6-9b81-e8d02814ae1f)
 
+## PPO with discrete action space
+* Because of the success of previews, we had to train a PPO agents on our most complex version of the game
+* The agent was trained on 3 arenas
+### Configuration
+```yaml
+hyperparameters:
+      batch_size: 512
+      buffer_size: 5120
+      learning_rate: 0.0003
+      beta: 0.006
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 10
+      shared_critic: false
+      learning_rate_schedule: linear
+      beta_schedule: constant
+      epsilon_schedule: linear
+    checkpoint_interval: 500000
+    network_settings:
+      normalize: false
+      hidden_units: 32
+      num_layers: 4
+      vis_encode_type: simple
+      memory: null
+      goal_conditioning_type: hyper
+      deterministic: false
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+        network_settings:
+          normalize: false
+          hidden_units: 128
+          num_layers: 2
+          vis_encode_type: simple
+          memory: null
+          goal_conditioning_type: hyper
+          deterministic: false
+```
+### Results
+* It is the finest agent we trained, having the best result
+* The agent is able to consistently hit the target from almost every position(there are some awful position where is almost impossible to shot properly)
+* After 600k steps the mean reward starts to oscillate quite a bit
+<img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/ad1fc671-41ca-4dc5-af47-f40e6b998750">
+<img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/72e670ef-068b-4890-9550-cee58e0c37ec">
 
+## PPO with continuous action space
+* We decided to also try to training a agent with continuous action space 
+* The agent was trained on 3 arenas
+### Configuration
+Same as the other PPO
+### Results
+* The most significant observation resulted from the training is the suddenly collapse of training process known as **Catastrophic interference**
+* We were able to save the onnx of the agent right before the collapse
+* The agent performed good, but not the best
+<img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/88e1531f-8c86-4103-8e1e-d4d023015731">
+<img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/09a006e9-43a5-426d-a585-53b784d6de97">
 
