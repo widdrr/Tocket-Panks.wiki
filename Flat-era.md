@@ -49,3 +49,11 @@ reward_signals:
 
 ## Parallel training
 We experimented with duplicating the arena and training the model in parallel. The effect was minimal due to the simplicity of the environment, but we did observe a slight speedup of the training.
+
+## Self-play
+We also tried enabling self-play in ML-Agents, but the environment is not well-suited for it and the model failed to learn.
+
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/a9810919-fca0-4541-966a-97161bbd16cc)
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/f3c8e871-3a8a-423d-a471-a3456ff4f783)
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/8641ae9b-c484-4e15-8a83-04626d7c47ee)
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/d440f13f-90d9-4614-b283-95b60fff288e)
