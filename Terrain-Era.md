@@ -2,7 +2,7 @@
 * To make the environment more interesting and more difficult for the agent to learn, we added variation in terrain height.
 * We used Perlin Noise to generate a "realistic looking" terrain. 
 * We also removed the upper bound of the map to allow the agents to shoot higher.
-<img width="413" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/5c192f2f-2231-48c5-ac5a-4fec1a6a4660">
+<img width="700" height="400" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/5c192f2f-2231-48c5-ac5a-4fec1a6a4660">
 
 # Reward function
 * Since most of the times the agents can't shoot straight to the enemy anymore due to terrain peaks between them, shooting at a higher angle is a better strategy
