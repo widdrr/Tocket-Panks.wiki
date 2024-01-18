@@ -4,8 +4,7 @@ The first environment is an arena with flat terrain and two players on opposing 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/d83dd478-834b-458c-9561-6c91569d8230)
 
 ## Agent
-* There is only one observation: the distance to the target.
-    * Negative if the opponent is to the left of the player, positive if the opponent is to the right.
+* There is only one observation: the position of the target relative to the player.
     * As the players cannot move and there is no knockback, this observation is always one of two values, one for each player.
 * The action space is composed of two discrete values: turret angle (0-360) and power (0-100).
 * An episode begins when the projectile is launched and ends when the projectile hits the opponent, hits the terrain, or goes out of the arena's bounds.
