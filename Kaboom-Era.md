@@ -64,4 +64,3 @@
 - It's a shame we couldn't get the DQN to save and have the models play against each other.
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/57840702/fb7f6783-1c99-41b5-86a7-2735e0a64fef)
-
