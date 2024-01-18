@@ -16,4 +16,5 @@
 * We decided to stick to duplicating arenas, but we added a twist:
   * after every 200 turns the map is reconstructed randomly and because of that the agent is able to train in a much higher variety of terrains and positions
   * this is particularly helpful so that the agent doesn't overlearn on one particular arena(and not be able to play on others)
-
+* In addition to the position of the target relative to the player, we also added the relative distance of the player and the highest point of the terrain between the two tanks
+* The change appeared due to the existence of an area of ​​high terrain that made it difficult to find the good shooting angle; the agents from the preview eras were used to shot with a low angle and high power, tactic that doesn`t work in this version of the game
