@@ -5,6 +5,7 @@
 - Projectiles now generate an explosion, giving damage and *knockback* depending on how close to the epicenter the tank is.
 - This essentially means that our agents will naturally learn many positions once they start hitting each other, since they will be knocked around by the explosion.
 - To prevent the tanks from getting blown off of the arena, the bounds are now solid and any projectiles hitting the bounds will not explode.
+![image](https://github.com/widdrr/Tocket-Panks/assets/57840702/546e64e1-b4c0-444f-89c5-7b4bc45861d8)
 
 # Reward function
 
