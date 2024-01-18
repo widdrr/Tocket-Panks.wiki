@@ -33,7 +33,7 @@
 ### Results:
 - It performed surprisingly well, as seen in the chart below
 - Our learning rate was probably too high, thus causing the **policy collapse** phenomenon observed
-- The agent itself learned to shoot low and powerful, and always preferred to undershoot than overshoot, in fear of receiving the -1 out of bounds penalty.
+- The agent itself learned to shoot low and powerful and always preferred to undershoot rather than overshoot, in fear of receiving the -1 out of bounds penalty.
 - It performs very well at long to medium range, but fails at close range; This is due to how little opportunities for training at close range it had;
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/57840702/c863c85b-c8ef-43c9-b9d7-801b16514a31)
