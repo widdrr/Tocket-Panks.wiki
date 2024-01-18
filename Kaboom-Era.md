@@ -47,7 +47,43 @@
 - There was also another bug which limited the amount of exploration the agent did.
 
 ### Configuration:
-<TODO>
+```yaml
+hyperparameters:
+  learning_rate: 0.003
+  learning_rate_schedule: constant
+  batch_size: 64
+  buffer_size: 1000000
+  buffer_init_steps: 0
+  gamma: 0.99
+  exploration_schedule: linear
+  exploration_initial_eps: 0.8
+  exploration_final_eps: 0.05
+  target_update_interval: 10000
+  tau: 0.005
+  steps_per_update: 10.0
+  save_replay_buffer: false
+  reward_signal_steps_per_update: 10.0
+network_settings:
+  normalize: false
+  hidden_units: 20
+  num_layers: 2
+  vis_encode_type: simple
+  memory: null
+  goal_conditioning_type: hyper
+  deterministic: false
+reward_signals:
+  extrinsic:
+    gamma: 0.99
+    strength: 1.0
+    network_settings:
+      normalize: false
+      hidden_units: 128
+      num_layers: 2
+      vis_encode_type: simple
+      memory: null
+      goal_conditioning_type: hyper
+      deterministic: false
+```
 
 ### Results:
 - It quickly reached a pretty high plateau. 
