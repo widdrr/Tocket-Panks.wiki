@@ -16,16 +16,26 @@ The first environment is an arena with flat terrain and two players on opposing 
 With a high enough learning rate, the model learns quickly due to the very limited observation space. During inference, the players hit each other with 100% accuracy.
 
 ```yaml
-batch_size: 128
-buffer_size: 1600
-learning_rate: 1.0e-2
-beta: 5.0e-3
-epsilon: 0.2
-lambd: 0.95
-num_epoch: 6
-learning_rate_schedule: linear
-beta_schedule: constant
-epsilon_schedule: linear
+hyperparameters:
+  batch_size: 128
+  buffer_size: 1600
+  learning_rate: 1.0e-2
+  beta: 5.0e-3
+  epsilon: 0.2
+  lambd: 0.95
+  num_epoch: 6
+  learning_rate_schedule: linear
+  beta_schedule: constant
+  epsilon_schedule: linear
+network_settings:
+  normalize: false
+  hidden_units: 32
+  num_layers: 1
+reward_signals:
+  extrinsic:
+    gamma: 0.99
+    strength: 1.0
+
 ```
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/95f60c4e-ea9d-4f4d-b7d4-d3f2822a3da8)
