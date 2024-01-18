@@ -173,3 +173,10 @@ Same as the other PPO
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/88e1531f-8c86-4103-8e1e-d4d023015731">
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/09a006e9-43a5-426d-a585-53b784d6de97">
 
+## Comparison
+* At the end of the day we can conclude that PPO(discrete action space) had the best result, being over SAC and DQN
+* SAC learned the fastest and had the best cumulative reward results, but despite that PPO is still better in practice
+* DQN started learning at a rapid pace but it quickly slowed down and plateaued
+* PPO with continuous action space suffered from catastrophic forgetting where else the others seemed more stable including the discrete action space counterpart
+<img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/f16c9daa-115e-4287-b402-120b78077df3">
+
