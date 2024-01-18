@@ -1,5 +1,6 @@
 # Introduction
 Our project aims to train various reinforcement learning agents on a a simplified version of the videogame **Pocket Tanks**:
+
 ![image](https://github.com/widdrr/Tocket-Panks/assets/57840702/c498b891-a4bf-4dfa-b437-a2151d075cbe)
 
 The game is a 2-Player 2D artillery game, where players take turns trying to hit each other with various weapons, by setting the angle and power of each shot.
