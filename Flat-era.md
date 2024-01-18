@@ -51,7 +51,7 @@ reward_signals:
 We experimented with duplicating the arena and training the model in parallel. The effect was minimal due to the simplicity of the environment, but we did observe a slight speedup of the training.
 
 ## Self-play
-We also tried enabling self-play in ML-Agents, but the environment is not well-suited for it and the model failed to learn.
+We also tried enabling self-play in ML-Agents, but the environment is not well-suited for it and the model failed to learn. The agent shoots towards the opponent, but with nowhere near enough power to reach the target.
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/a9810919-fca0-4541-966a-97161bbd16cc)
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/f3c8e871-3a8a-423d-a471-a3456ff4f783)
