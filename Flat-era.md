@@ -13,6 +13,8 @@ The first environment is an arena with flat terrain and two players on opposing 
     * $e^{\frac{-d + 0.5}{5}}$, where $d$ is the distance between the point of impact and the opponent.
 
 ## Parameters
+With a high enough learning rate, the model learns quickly due to the very limited observation space. During inference, the players hit each other with 100% accuracy.
+
 ```yaml
 batch_size: 128
 buffer_size: 1600
@@ -28,7 +30,7 @@ epsilon_schedule: linear
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/95f60c4e-ea9d-4f4d-b7d4-d3f2822a3da8)
 
-With a high enough learning rate, the model learns quickly due to the very limited observation space.
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/0161ab60-d456-47d1-afea-6522169ac330)
 
 ### Continuous action space
 Initially, the two actions were continuous. The decision to switch to discrete values was taken due to the distribution of the continuous actions in the ML-Agents library.
