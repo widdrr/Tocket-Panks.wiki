@@ -19,8 +19,8 @@
 # Training
 
 - We are still duplicating the arenas, but it's now more useful
-  - The agent can collect varied experiences in different positions and ensures the replay buffer is more varied
-  - It speeds up training as most of the time is spent waiting for shots to travel and tanks to finish falling, so while this happens, other arenas can continue to generate experiences
+  - The agent can collect experiences in different positions and ensures the replay buffer contains more variety.
+  - It speeds up training as most of the time is spent waiting for shots to travel and tanks to finish falling, so while this happens, other arenas can continue to generate experiences.
 
 # Models and Results
 ## PPO
