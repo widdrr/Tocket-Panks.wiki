@@ -63,12 +63,12 @@ reward_signals:
 * The reward varied and never stabilized, but it had good results in the end.
 * The **policy collapse** phenomenon did not happen for this agent.
 * It learnt to shoot high when the opponent is further away and low and powerful at close range.
-* This agent "takes risks", being the only one that often shoots really close to the ground when it has the opportunity.
+* When it has a clear line of sight, the agent often shoots straight to the opponent.
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/9400c859-a522-4b72-93c6-4e7f216b2f90)
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/76d3b586-1128-44b3-b593-0a013c65d776)
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/efa313d3-ab21-47c7-9083-9379b58dc2fa)
 
-# DQN
+## DQN
 ### Configuration
 ```yaml
 hyperparameters:
