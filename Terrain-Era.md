@@ -116,7 +116,7 @@ reward_signals:
 ![image](https://github.com/widdrr/Tocket-Panks/assets/92049917/08da7a2d-8085-49a6-9b81-e8d02814ae1f)
 
 ## PPO with discrete action space
-* Because of the success of previews, we had to train a PPO agents on our most complex version of the game
+* Because of the success of this agent on previous iterations of our environment, we obviously had to train one here
 * The agent was trained on 3 arenas
 ### Configuration
 ```yaml
@@ -155,28 +155,31 @@ hyperparameters:
           deterministic: false
 ```
 ### Results
-* It is the finest agent we trained, having the best result
-* The agent is able to consistently hit the target from almost every position(there are some awful position where is almost impossible to shot properly)
-* After 600k steps the mean reward starts to oscillate quite a bit
+* It is the finest agent we trained, having the best results in Vs matches with other models.
+* The agent is able to consistently hit the target from almost every position.
+* There are however certain positions the agent simply cannot play and will miss 100% of the time.
+* After 600k steps the mean reward starts to oscillate quite a bit.
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/ad1fc671-41ca-4dc5-af47-f40e6b998750">
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/72e670ef-068b-4890-9550-cee58e0c37ec">
 
 ## PPO with continuous action space
-* We decided to also try to training a agent with continuous action space 
+* For the first time since the first iteration, we decided to try continuous action spaces again.
+* We figured given enough experiences, the agent will overcome the biased distribution and continuous actions would allow the agent to better generalize.
 * The agent was trained on 3 arenas
 ### Configuration
 Same as the other PPO
 ### Results
-* The most significant observation resulted from the training is the suddenly collapse of training process known as **Catastrophic interference**
-* We were able to save the onnx of the agent right before the collapse
-* The agent performed good, but not the best
+* The most significant observation resulted from the training is the sudden collapse of the training process known as **Catastrophic interference**
+* We were able to save the .onnx of the agent right before the collapse.
+* The agent performed really well, but despite the high reward it lost to it's discrete counterpart in VS matches.
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/88e1531f-8c86-4103-8e1e-d4d023015731">
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/09a006e9-43a5-426d-a585-53b784d6de97">
 
 ## Comparison
-* At the end of the day we can conclude that PPO(discrete action space) had the best result, being over SAC and DQN
-* SAC learned the fastest and had the best cumulative reward results, but despite that PPO is still better in practice
-* DQN started learning at a rapid pace but it quickly slowed down and plateaued
-* PPO with continuous action space suffered from catastrophic forgetting where else the others seemed more stable including the discrete action space counterpart
+* At the end of the day we can conclude that PPO(discrete action space) had the best result, beating all others.
+* This is not necessarily indicative of the algorithm's quality, it's more likely our hyper-parametrization at play.
+* SAC learned the fastest and had the best cumulative reward results, but despite that still lost in practice.
+* DQN started learning at a rapid pace but it quickly slowed down and plateaued.
+* PPO with continuous action space suffered from catastrophic forgetting which might be mitigated with better parameters.
 <img width="1200" alt="image" src="https://github.com/widdrr/Tocket-Panks/assets/95495921/f16c9daa-115e-4287-b402-120b78077df3">
 
