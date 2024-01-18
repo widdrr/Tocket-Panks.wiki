@@ -1,0 +1,36 @@
+The first environment is an arena with flat terrain and two players on opposing sides of the arena. The two players take turns shooting a projectile, with the aim of hitting the opponent. Each player has an agent script.
+
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/d83dd478-834b-458c-9561-6c91569d8230)
+
+## Agent
+* There is only one observation: the distance to the target.
+    * Negative if the opponent is to the left of the player, positive if the opponent is to the right.
+    * As the players cannot move and there is no knockback, this observation is always one of two values, one for each player.
+* The action space is composed of two discrete values: turret angle (0-360) and power (0-100).
+* An episode begins when the projectile is launched and ends when the projectile hits the opponent, hits the terrain, or goes out of the arena's bounds.
+* The reward is granted at the end of an episode and is computed as such:
+    * $-1$ if the projectile hit the player that shot it or if it went out of bounds.
+    * $e^{\frac{-d + 0.5}{5}}$, where $d$ is the distance between the point of impact and the opponent.
+
+## Parameters
+```yaml
+batch_size: 128
+buffer_size: 1600
+learning_rate: 1.0e-2
+beta: 5.0e-3
+epsilon: 0.2
+lambd: 0.95
+num_epoch: 6
+learning_rate_schedule: linear
+beta_schedule: constant
+epsilon_schedule: linear
+```
+
+![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/95f60c4e-ea9d-4f4d-b7d4-d3f2822a3da8)
+
+With a high enough learning rate, the model learns quickly due to the very limited observation space.
+
+### Continuous action space
+Initially, the two actions were continuous. The decision to switch to discrete values was taken due to the distribution of the continuous actions in the ML-Agents library.
+
+When using a continuous action space, the library provides values in a normal distribution, which meant that in most episodes the player were shooting within a range of wrong angles and with too much power, instead of experimenting different actions uniformly.
