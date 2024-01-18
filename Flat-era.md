@@ -1,3 +1,4 @@
+## Environment
 The first environment is an arena with flat terrain and two players on opposing sides of the arena. The two players take turns shooting a projectile, with the aim of hitting the opponent. Each player has an agent script.
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/d83dd478-834b-458c-9561-6c91569d8230)
@@ -11,6 +12,11 @@ The first environment is an arena with flat terrain and two players on opposing 
 * The reward is granted at the end of an episode and is computed as such:
     * $-1$ if the projectile hit the player that shot it or if it went out of bounds.
     * $e^{\frac{-d + 0.5}{5}}$, where $d$ is the distance between the point of impact and the opponent.
+
+### Continuous action space
+Initially, the two actions were continuous. The decision to switch to discrete values was taken due to the distribution of the continuous actions in the ML-Agents library.
+
+When using a continuous action space, the library provides values in a normal distribution, which meant that in most episodes the player were shooting within a range of wrong angles and with too much power, instead of experimenting different actions uniformly.
 
 ## Parameters
 With a high enough learning rate, the model learns quickly due to the very limited observation space. During inference, the players hit each other with 100% accuracy.
@@ -42,7 +48,5 @@ reward_signals:
 
 ![image](https://github.com/widdrr/Tocket-Panks/assets/12715035/0161ab60-d456-47d1-afea-6522169ac330)
 
-### Continuous action space
-Initially, the two actions were continuous. The decision to switch to discrete values was taken due to the distribution of the continuous actions in the ML-Agents library.
-
-When using a continuous action space, the library provides values in a normal distribution, which meant that in most episodes the player were shooting within a range of wrong angles and with too much power, instead of experimenting different actions uniformly.
+## Parallel training
+We experimented with duplicating the arena and training the model in parallel. The effect was minimal due to the simplicity of the environment, but we did observe a slight speedup of the training.
